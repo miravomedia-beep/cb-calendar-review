@@ -132,12 +132,6 @@
   </section>
 
   <section>
-    <h2>Questions we need answered</h2>
-    <p class="sub">Some posts can't go ahead without these.</p>
-    <div id="questions"></div>
-  </section>
-
-  <section>
     <h2>Anything else?</h2>
     <div class="q"><textarea id="general" placeholder="Overall comments on the calendar"></textarea></div>
   </section>
@@ -211,17 +205,7 @@ const STORIES = [
  ["Fri 15 Jan","Recap of the first five weeks + Founding 200 counter","Link to sign-up"]
 ];
 
-const QUESTIONS = [
- ["What do Founding 200 members get?","Ideas: a Founding badge employers can see, a 48-hour first look at new Chicago jobs, a monthly Founding Council call with April, names on a Founding Wall, the first copy of the Chicago Pay Report.","April · by Fri 4 Dec"],
- ["Which roles can sign up today: PT, PTA, OT, OTA, SLP, RN, LPN?","Decides who we target.","April · by Fri 4 Dec"],
- ["Is it OK to publish anonymous, self-reported pay (no names, no employers)?","Needed for the Pay Wall posts.","April · by Fri 4 Dec"],
- ["How long does license verification really take?","The 16 Dec Reel shows the number.","Natraj · by Wed 9 Dec"],
- ["Is Sage live, and can clinicians choose which employers see their interview?","The 22 Dec Reel makes that promise.","Natraj · by Wed 9 Dec"],
- ["Can we add \"How did you hear about us?\" to sign-up and keep tracking links through to the sign-up record?","The only way to count sign-ups that come from social media.","Natraj · by Wed 9 Dec"],
- ["Shoot cast with signed releases (April + 4–6 clinicians incl. an SLP and a home-health clinician) and an indoor venue","Shoot day is Wed 16 Dec.","April + Sunil · by Fri 11 Dec"],
- ["One Chicago employer willing to be interviewed","For the 7 Jan Reverse Interview.","April · by Fri 11 Dec"],
- ["2–3 real job listings we may show, with the employer's OK","For the 17 Dec comparison carousel.","Natraj · by Fri 11 Dec"]
-];
+const QUESTIONS = [];
 
 const LABELS = {approved:"Approve",changes:"Needs changes",rejected:"Reject"};
 const DONE = {approved:"Approved",changes:"Needs changes",rejected:"Rejected"};
@@ -279,13 +263,6 @@ function renderStories(){
       decideBlock("stories",i,cur)+
       '<div class="note"><textarea data-kind="stories" data-i="'+i+'" placeholder="Note (optional)">'+esc(cur.note||"")+'</textarea></div>'+
       '<div class="by" id="by-'+id+'">'+byLine(id)+'</div></article>';
-  }).join("");
-}
-
-function renderQuestions(){
-  document.getElementById("questions").innerHTML=QUESTIONS.map((q,i)=>{
-    const id=idFor("answers",i);
-    return '<div class="q"><p>'+(i+1)+'. '+esc(q[0])+'</p><small>'+esc(q[1])+' · '+esc(q[2])+'</small><textarea data-kind="answers" data-i="'+i+'" placeholder="Your answer">'+esc(state.answers[i]||"")+'</textarea><div class="by" id="by-'+id+'">'+byLine(id)+'</div></div>';
   }).join("");
 }
 
@@ -423,7 +400,7 @@ load();
 document.getElementById("rname").value=state.name||"";
 document.getElementById("remail").value=state.email||"";
 document.getElementById("general").value=state.general||"";
-renderPosts(); renderStories(); renderQuestions(); progress();
+renderPosts(); renderStories(); progress();
 setSaving(CONFIG.api?"Changes save automatically":"Saving in this browser only");
 pull();
 setInterval(()=>{ if(document.visibilityState==="visible") pull(); },30000);
