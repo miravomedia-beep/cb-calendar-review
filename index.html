@@ -413,7 +413,7 @@ document.getElementById("send").addEventListener("click",async()=>{
   if(!CONFIG.api){ showMsg("err","Saving isn't switched on for this page yet. Your choices are kept in this browser; please tell the Miravo team you're done."); return; }
   const btn=document.getElementById("send"); btn.disabled=true; btn.textContent="Sending…";
   clearTimeout(flushTimer);
-  const ok=await flush({notify:true,counts:counts()});
+  const ok=await flush({notify:true,counts:counts(),email:(state.email||"").trim()});
   btn.disabled=false; btn.textContent="I'm done — notify Miravo";
   if(ok) showMsg("ok","Thank you, "+esc(state.name.trim())+". Everything is saved and the Miravo team has been told. You can come back and change anything; changes save automatically.");
   else showMsg("err","We couldn't reach the server just now. Your choices are saved in this browser; please try again in a minute.");
