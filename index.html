@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Clinician Bridges — Launch Content Calendar for Approval</title>
+<style>
+  :root{
+    --ink:#10263a; --ink-2:#3d5366; --muted:#6b7c8b; --line:#e3e1da;
+    --bg:#f6f5f1; --card:#ffffff; --accent:#0d7a77; --accent-soft:#e3f2f1;
+    --ok:#1f7a4d; --ok-soft:#e5f4ec; --warn:#a15c07; --warn-soft:#fbf0dd;
+    --no:#a8322d; --no-soft:#fbe7e5; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    padding-bottom:110px}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+  header{padding:48px 0 28px}
+  .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:clamp(26px,4.4vw,38px);line-height:1.15;margin:10px 0 12px;letter-spacing:-.02em}
+  .lede{color:var(--ink-2);max-width:640px;margin:0}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:26px 0 0}
+  .fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .fact b{display:block;font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+  .fact span{font-size:14px}
+  .deadline{margin-top:14px;background:var(--warn-soft);color:#6b3d05;border-radius:12px;padding:12px 14px;font-size:14px}
+  section{margin:40px 0 0}
+  h2{font-size:20px;margin:0 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 18px;font-size:14px}
+  .reviewer{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:grid;gap:12px;grid-template-columns:1fr 1fr}
+  @media (max-width:620px){.reviewer{grid-template-columns:1fr}}
+  label.f{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+  input[type=text],input[type=email],textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid #cfd6dc;border-radius:10px;padding:10px 12px}
+  input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  textarea{min-height:64px;resize:vertical}
+  .week{margin:28px 0 10px;display:flex;align-items:baseline;gap:10px}
+  .week h3{font-size:15px;margin:0}
+  .week span{color:var(--muted);font-size:13px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;margin:0 0 12px;transition:border-color .15s}
+  .card.s-approved{border-color:#9fd3b8}
+  .card.s-changes{border-color:#ecc58a}
+  .card.s-rejected{border-color:#e7a29e}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+  .date{font-weight:700;font-size:14px;margin-right:4px}
+  .pill{font-size:12px;border-radius:999px;padding:2px 9px;background:#eef1f3;color:var(--ink-2);font-weight:600}
+  .pill.fmt{background:var(--accent-soft);color:var(--accent)}
+  .pill.hero{background:#10263a;color:#fff}
+  .hook{font-size:17px;font-weight:700;line-height:1.3;margin:0 0 8px;letter-spacing:-.01em}
+  .row{display:grid;grid-template-columns:110px 1fr;gap:4px 14px;font-size:14px;margin:4px 0}
+  .row dt{color:var(--muted)}
+  .row dd{margin:0;color:var(--ink-2)}
+  @media (max-width:560px){.row{grid-template-columns:1fr}.row dt{margin-top:6px}}
+  .needs{margin-top:8px;font-size:13px;background:#f3f5f7;border-radius:8px;padding:8px 10px;color:var(--ink-2)}
+  .decide{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .decide button{font:inherit;font-size:14px;font-weight:600;border-radius:999px;padding:8px 14px;border:1px solid #cfd6dc;background:#fff;color:var(--ink-2);cursor:pointer}
+  .decide button:hover{border-color:var(--ink-2)}
+  .decide button[aria-pressed=true].approved{background:var(--ok);border-color:var(--ok);color:#fff}
+  .decide button[aria-pressed=true].changes{background:var(--warn);border-color:var(--warn);color:#fff}
+  .decide button[aria-pressed=true].rejected{background:var(--no);border-color:var(--no);color:#fff}
+  .note{margin-top:10px}
+  .note textarea{min-height:52px;font-size:14px}
+  .story{display:grid;grid-template-columns:92px 1fr;gap:4px 14px}
+  @media (max-width:560px){.story{grid-template-columns:1fr}}
+  .story .what{font-weight:600}
+  .story .st{font-size:13px;color:var(--muted)}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:10px}
+  .q p{margin:0 0 4px;font-weight:600}
+  .q small{color:var(--muted);display:block;margin-bottom:8px}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px);border-top:1px solid var(--line);z-index:5}
+  .bar .wrap{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+  .prog{flex:1;min-width:180px}
+  .prog .t{font-size:13px;color:var(--ink-2);margin-bottom:5px}
+  .track{height:6px;background:#e8ebee;border-radius:99px;overflow:hidden}
+  .fill{height:100%;width:0;background:var(--accent);transition:width .25s}
+  .btn{font:inherit;font-weight:700;border-radius:999px;padding:11px 20px;border:0;cursor:pointer}
+  .btn.ghost{background:#fff;border:1px solid #cfd6dc;color:var(--ink)}
+  .btn.primary{background:var(--ink);color:#fff}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .msg{margin:12px 0 0;padding:12px 14px;border-radius:10px;font-size:14px;display:none}
+  .msg.show{display:block}
+  .msg.ok{background:var(--ok-soft);color:#155a38}
+  .msg.err{background:var(--no-soft);color:#7d2420}
+  .msg a{color:inherit;font-weight:700}
+  .live{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .live .lt{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+  .lc{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;margin:0 6px 6px 0;background:#eef1f3;color:var(--ink-2)}
+  .lc.ok{background:var(--ok-soft);color:var(--ok)} .lc.warn{background:var(--warn-soft);color:var(--warn)} .lc.no{background:var(--no-soft);color:var(--no)}
+  .lw{font-size:13px;color:var(--muted)}
+  .by{font-size:12px;color:var(--muted);margin-top:8px;min-height:0}
+  .by:empty{display:none}
+  footer{color:var(--muted);font-size:13px;margin:48px 0 0}
+  .hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">For approval · Instagram + Facebook · Chicago pilot</div>
+    <h1>Clinician Bridges — launch content calendar</h1>
+    <p class="lede">6 December 2026 to 15 January 2027. For each post, choose Approve, Needs changes or Reject and add a note if anything should change. Every choice saves automatically, so you can stop and come back at any time. When you've finished, press <b>I'm done — notify Miravo</b> at the bottom.</p>
+
+    <div class="facts">
+      <div class="fact"><b>Volume</b><span>12 Reels · 8 carousels/posts · Stories Mon/Wed/Fri</span></div>
+    </div>
+    <div class="live" aria-live="polite"><div class="lt">Live status</div><div id="liveCounts"></div><div class="lw" id="liveWhen"></div></div>
+    <div class="deadline"><b>Deadline:</b> the launch Reel goes live Sunday 6 December, so it needs approval by <b>Friday 4 December</b>. Every other post needs approval at least 48 hours before it goes live.</div>
+  </header>
+
+  <section>
+    <h2>Who is reviewing?</h2>
+    <p class="sub">So we know whose approval this is.</p>
+    <div class="reviewer">
+      <div><label class="f" for="rname">Your name</label><input id="rname" type="text" autocomplete="name" placeholder="e.g. April"></div>
+      <div><label class="f" for="remail">Your email (optional)</label><input id="remail" type="email" autocomplete="email" placeholder="so we can reply to you"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Feed posts</h2>
+    <p class="sub">20 posts. The Pay Wall Reel on 4 January is the main piece of the launch.</p>
+    <div id="posts"></div>
+  </section>
+
+  <section>
+    <h2>Stories</h2>
+    <p class="sub">Monday, Wednesday and Friday. Quick yes/no is fine here.</p>
+    <div id="stories"></div>
+  </section>
+
+  <section>
+    <h2>Questions we need answered</h2>
+    <p class="sub">Some posts can't go ahead without these.</p>
+    <div id="questions"></div>
+  </section>
+
+  <section>
+    <h2>Anything else?</h2>
+    <div class="q"><textarea id="general" placeholder="Overall comments on the calendar"></textarea></div>
+  </section>
+
+  <div id="msg" class="msg" role="status" aria-live="polite"></div>
+
+  <footer>Prepared by Miravo for Clinician Bridges. Pay figures come from the US Bureau of Labor Statistics (May 2025) and are checked again before design.</footer>
+</div>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="prog">
+      <div class="t"><span id="progText">0 of 0 reviewed</span> · <span id="saveState"></span></div>
+      <div class="track"><div class="fill" id="progFill"></div></div>
+    </div>
+    <button class="btn ghost" id="approveRest" type="button">Approve the rest</button>
+    <button class="btn primary" id="send" type="button">I'm done — notify Miravo</button>
+  </div>
+</div>
+<input class="hp" type="text" id="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+<script>
+/* ============================== CONFIG ==============================
+   api: the Google Apps Script web-app URL that stores responses in the
+   "Clinician Bridges — Calendar Responses (live)" Google Sheet.
+   Left empty, the page still works but only saves in the reviewer's browser. */
+const CONFIG = {
+  api: "https://script.google.com/macros/s/AKfycbxwXIZFWAlXyO2tvho_YRMQ1pEgv5HC97aF5xDm1KAQzBeUBetfhGEwjGBJ0LEEGGk2/exec"
+};
+/* =================================================================== */
+
+const POSTS = [
+ {w:"Week 1 · Launch",d:"Sun 6 Dec",f:"Reel",h:"I paid an agency $15,000 for one hire. So I built this.",s:"Launch post, pinned. April on her phone, one take, 30–45 s: the $15,000 agency hire that still didn't work out, and why she built a platform where pay is shown first.",c:"Build your free profile at clinicianbridges.com. Link in bio.",p:"Built by a therapist",n:"April films it by Fri 4 Dec"},
+ {w:"Week 1 · Launch",d:"Mon 7 Dec",f:"Carousel",h:"Chicago, meet Clinician Bridges",s:"6 slides: \"40 applications. 2 replies?\" → One profile, not 40 applications → Pay shown before you apply → Tap yes to the employers you like → Built by a therapist → Founding 200: sign up free at clinicianbridges.com. Pinned.",c:"Claim your founding spot. Link in bio.",p:"How it works",n:"Natraj: website screenshots by Fri 4 Dec"},
+ {w:"Week 1 · Launch",d:"Tue 8 Dec",f:"Post",h:"Founding 200: the first 200 Chicago clinicians get founding status",s:"Bold counter graphic \"0 / 200\" in brand colours + what founding members get. Pinned. The counter is updated every week in Stories, so the number itself becomes the story.",c:"Be one of the 200. Link in bio.",p:"How it works",n:"April: confirm founding-member perks by Fri 4 Dec"},
+ {w:"Week 1 · Launch",d:"Thu 10 Dec",f:"Carousel",h:"What PTs and PTAs actually earn in Chicago",s:"PT and PTA median + 10th–90th percentile range for the Chicago area, from the US government's official wage survey (BLS, May 2025), source on the last slide.",c:"Save this for your next offer.",p:"Pay on the table",n:""},
+ {w:"Week 1 · Launch",d:"Fri 11 Dec",f:"Carousel",h:"Recruiter Bingo",s:"A 5×5 bingo card of recruiter phrases (\"competitive pay\", \"fast-paced\", \"we're a family\", \"wear many hats\", \"DOE\"…). Slide 2: screenshot your card and share it. Slide 3: what a good job post says instead.",c:"Share your card in Stories and tag us.",p:"Pay on the table",n:""},
+ {w:"Week 2 · Product proof",d:"Mon 14 Dec",f:"Reel",h:"Clinician Bridges in 20 seconds",s:"Phone screen recording of the website: build profile → employer with pay shown → tap yes. April voice-over.",c:"Sign up on the website. Link in bio.",p:"How it works",n:"Natraj: website screen recording by Wed 9 Dec"},
+ {w:"Week 2 · Product proof",d:"Wed 16 Dec",f:"Reel",h:"Your license, verified in [X] hours",s:"Website sign-up screen recording with an on-screen timer. Test profile only. [X] stays blank until the real verification time is confirmed.",c:"Get verified this week. Link in bio.",p:"How it works",n:"Natraj: sign-up recording + real verification time by Wed 9 Dec"},
+ {w:"Week 2 · Product proof",d:"Thu 17 Dec",f:"Carousel",h:"Same job, two posts",s:"Side by side: a typical job-board post (made-up example, no real company or site named: \"competitive pay\", \"fast-paced\", no caseload) vs. a real Clinician Bridges listing for a similar role (pay range, caseload, schedule).",c:"See the pay before you apply. Link in bio.",p:"Pay on the table",n:"Natraj: 2–3 real listings we can show, with the employer's OK, by Fri 11 Dec"},
+ {w:"Week 2 · Product proof",d:"Fri 18 Dec",f:"Reel",h:"My 2026 job hunt, recapped",s:"Year-end recap reel in our own design: Applications sent 40 · Replies 2 · Posts that showed pay 0 · Top recruiter phrase \"competitive\" · 2027: one profile.",c:"What was your number? Comment it.",p:"Respect the license",n:""},
+ {w:"Weeks 3–4 · Holidays",d:"Mon 21 Dec",f:"Carousel",h:"What OTs, OTAs and SLPs earn in Chicago",s:"Median + range for the Chicago area from the BLS wage survey (May 2025), source on the last slide. Framing: know your number before your 2027 job hunt.",c:"Save this for your next offer.",p:"Pay on the table",n:""},
+ {w:"Weeks 3–4 · Holidays",d:"Tue 22 Dec",f:"Reel",h:"Meet Sage: do your interview once, share it only with employers you pick",s:"Sage interview on the website (test account) + April in one line.",c:"Do your interview once. Link in bio.",p:"How it works",n:"Natraj: Sage recording by Wed 9 Dec; confirm the sharing controls"},
+ {w:"Weeks 3–4 · Holidays",d:"Tue 29 Dec",f:"Reel",h:"Recruiter Message Theatre",s:"A clinician reads real recruiter messages (sent in by followers, names removed) in a deadpan dramatic voice: pauses, a gasp, slow zooms. 3 messages, 30–40 s. Filmed on shoot day.",c:"Send us yours. DM \"GHOSTED\".",p:"Respect the license",n:"Fallback: cast members' own messages, collected on shoot day"},
+ {w:"Weeks 3–4 · Holidays",d:"Wed 30 Dec",f:"Reel",h:"Pay or Pass?",s:"Game-show format from the shoot: a clinician sees three job posts, one with pay and two with \"competitive\". Buzzer: pay or pass. Fast cuts, scoreboard graphic.",c:"Pay or pass? Vote in the comments.",p:"Pay on the table",n:"Shoot day (Wed 16 Dec)"},
+ {w:"Week 5 · The Pay Wall",d:"Mon 4 Jan",f:"Reel",hero:true,h:"We asked Chicago clinicians to write their real pay on a wall",s:"Filmed at the 16 Dec shoot: a wall, blank cards, a marker. Clinicians write role, setting, years and pay, with no names, and pin them up. Reactions as the wall fills, then the full-wall reveal. Ends on \"Pay should be on the job post, not a secret.\"",c:"Add your pay anonymously. Link in bio.",p:"Pay on the table",n:"Shoot day; Miravo sets up the anonymous pay form by Wed 30 Dec"},
+ {w:"Week 5 · The Pay Wall",d:"Tue 5 Jan",f:"Carousel",h:"The Pay Wall, by the numbers",s:"Every card from the wall, typed up and grouped by role (PT, OT, SLP…), labelled \"self-reported, anonymous, not a survey\". Last slide: add yours, and we publish the Chicago Clinician Pay Report in February.",c:"Save it, then add your number. Link in bio.",p:"Pay on the table",n:""},
+ {w:"Week 5 · The Pay Wall",d:"Thu 7 Jan",f:"Reel",h:"The Reverse Interview: a PT interviews a clinic owner",s:"A Chicago PT asks a clinic owner what candidates never get to ask: real pay, caseload, why the last person left. Split screen, 45–60 s.",c:"Clinicians: what would you ask? Clinic owners: DM \"HIRE\".",p:"Hire without the cut",n:"April: one employer willing to be interviewed by Fri 11 Dec. Fallback: April plays the owner"},
+ {w:"Week 5 · The Pay Wall",d:"Fri 8 Jan",f:"Carousel",h:"Meet the Founding 200",s:"6–8 of the first founding clinicians who opt in, one slide each: photo, role, neighbourhood, one line on why they joined. Last slide: the live counter.",c:"Join them. Link in bio.",p:"Respect the license",n:"Natraj + April: written consent from featured sign-ups by Mon 4 Jan"},
+ {w:"Week 6 · Real clinicians",d:"Mon 11 Jan",f:"Reel",h:"SLPs: ask these 3 questions before you say yes",s:"An SLP from the shoot, 30 s, straight to camera: three questions to ask before accepting an offer (caseload, documentation time, how productivity is measured).",c:"Save this and send it to an SLP friend.",p:"Respect the license",n:"An SLP in the shoot cast"},
+ {w:"Week 6 · Real clinicians",d:"Tue 12 Jan",f:"Reel",h:"POV: home health in a Chicago January",s:"A real home-health clinician films their own day on their phone: 6 AM windshield scraping, 5 visits, unplowed parking, charting in the car. We edit it. Posted as a Collab, so it shows on both accounts.",c:"Tag a home-health clinician who's out in this.",p:"Respect the license",n:"A home-health clinician from the cast films 4–8 Jan (we send a shot list)"},
+ {w:"Week 6 · Real clinicians",d:"Fri 15 Jan",f:"Reel",h:"Founding 200: month one",s:"Montage of the first five weeks (wall, game show, reverse interview) + the honest counter: \"[N] of 200 founding spots taken.\" Ends on \"One profile. Pay upfront. Tap yes.\"",c:"Grab a founding spot. Link in bio.",p:"Built by a therapist",n:"Natraj: real sign-up count on Thu 14 Jan"}
+];
+
+const STORIES = [
+ ["Mon 7 Dec","Reshare April's Reel + \"We're live in Chicago\"","Link to sign-up"],
+ ["Wed 9 Dec","Would seeing the pay upfront change your job hunt?","Poll"],
+ ["Fri 11 Dec","Which recruiter phrase do you hear most? \"Competitive pay\" / \"We're a family\"","Poll"],
+ ["Mon 14 Dec","Send us the worst recruiter message you've had (we hide all names)","Question box"],
+ ["Wed 16 Dec","Shoot day behind the scenes, three frames","—"],
+ ["Fri 18 Dec","My 2026 job hunt in one number","Add Yours"],
+ ["Mon 21 Dec","Founding 200 counter + getting verified, step 1","Link to sign-up"],
+ ["Wed 23 Dec","Working over the holidays? Thank you.","Poll"],
+ ["Mon 28 Dec","Same job, two posts: which one would you apply to?","Poll"],
+ ["Wed 30 Dec","How likely are you to change jobs in 2027?","Slider"],
+ ["Mon 4 Jan","Pay Wall behind the scenes, three frames","Link to anonymous pay form"],
+ ["Wed 6 Jan","How long does a US hospital take to recruit an experienced RN? 30 / 50 / 78 days (NSI 2026)","Quiz"],
+ ["Fri 8 Jan","Founding 200 counter + reshare 'Meet the Founding 200'","Link to sign-up"],
+ ["Mon 11 Jan","Ask a therapist founder anything","Question box"],
+ ["Wed 13 Jan","April answers 3 questions from Monday (voice notes)","—"],
+ ["Fri 15 Jan","Recap of the first five weeks + Founding 200 counter","Link to sign-up"]
+];
+
+const QUESTIONS = [
+ ["What do Founding 200 members get?","Ideas: a Founding badge employers can see, a 48-hour first look at new Chicago jobs, a monthly Founding Council call with April, names on a Founding Wall, the first copy of the Chicago Pay Report.","April · by Fri 4 Dec"],
+ ["Which roles can sign up today: PT, PTA, OT, OTA, SLP, RN, LPN?","Decides who we target.","April · by Fri 4 Dec"],
+ ["Is it OK to publish anonymous, self-reported pay (no names, no employers)?","Needed for the Pay Wall posts.","April · by Fri 4 Dec"],
+ ["How long does license verification really take?","The 16 Dec Reel shows the number.","Natraj · by Wed 9 Dec"],
+ ["Is Sage live, and can clinicians choose which employers see their interview?","The 22 Dec Reel makes that promise.","Natraj · by Wed 9 Dec"],
+ ["Can we add \"How did you hear about us?\" to sign-up and keep tracking links through to the sign-up record?","The only way to count sign-ups that come from social media.","Natraj · by Wed 9 Dec"],
+ ["Shoot cast with signed releases (April + 4–6 clinicians incl. an SLP and a home-health clinician) and an indoor venue","Shoot day is Wed 16 Dec.","April + Sunil · by Fri 11 Dec"],
+ ["One Chicago employer willing to be interviewed","For the 7 Jan Reverse Interview.","April · by Fri 11 Dec"],
+ ["2–3 real job listings we may show, with the employer's OK","For the 17 Dec comparison carousel.","Natraj · by Fri 11 Dec"]
+];
+
+const LABELS = {approved:"Approve",changes:"Needs changes",rejected:"Reject"};
+const DONE = {approved:"Approved",changes:"Needs changes",rejected:"Rejected"};
+const REV = {"Approved":"approved","Needs changes":"changes","Rejected":"rejected"};
+const STORE_KEY = "cb-calendar-review-v2";
+let state = {posts:{},stories:{},answers:{},name:"",email:"",general:""};
+let server = {};
+const pending = {};
+let flushTimer = null;
+
+function load(){ try{ const s=JSON.parse(localStorage.getItem(STORE_KEY)); if(s&&typeof s==="object") state=Object.assign(state,s);}catch(e){} }
+function save(){ try{ localStorage.setItem(STORE_KEY,JSON.stringify(state)); }catch(e){} }
+function esc(t){ return String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function pad(n){ return String(n).padStart(2,"0"); }
+function idFor(kind,i){ i=Number(i); return kind==="posts"?"p"+pad(i+1):kind==="stories"?"s"+pad(i+1):kind==="answers"?"q"+(i+1):"general"; }
+function meta(kind,i){
+  if(kind==="posts"){ const p=POSTS[i]; return {type:"Feed post",date:p.d,title:p.f+" · "+p.h}; }
+  if(kind==="stories"){ const s=STORIES[i]; return {type:"Story",date:s[0],title:s[1]}; }
+  if(kind==="answers"){ return {type:"Question",date:"",title:QUESTIONS[i][0]}; }
+  return {type:"General",date:"",title:"General comments"};
+}
+function byLine(id){
+  const s=server[id]; if(!s||(!s.status&&!s.note)) return "";
+  return "Saved"+(s.status?": "+esc(s.status):"")+(s.by?" by "+esc(s.by):"")+(s.at?" · "+esc(s.at)+" IST":"");
+}
+
+function decideBlock(kind,i,cur){
+  return '<div class="decide" role="group" aria-label="Your decision">'+
+    Object.keys(LABELS).map(k=>'<button type="button" class="'+k+'" data-kind="'+kind+'" data-i="'+i+'" data-v="'+k+'" aria-pressed="'+(cur&&cur.status===k)+'">'+LABELS[k]+'</button>').join("")+
+  '</div>';
+}
+
+function renderPosts(){
+  let html="",lastW="";
+  POSTS.forEach((p,i)=>{
+    if(p.w!==lastW){ const parts=p.w.split(" · "); html+='<div class="week"><h3>'+esc(parts[0])+'</h3><span>'+esc(parts[1]||"")+'</span></div>'; lastW=p.w; }
+    const cur=state.posts[i]||{}, id=idFor("posts",i);
+    html+='<article class="card'+(cur.status?" s-"+cur.status:"")+'" id="card-'+id+'">'+
+      '<div class="meta"><span class="date">'+esc(p.d)+'</span><span class="pill fmt">'+esc(p.f)+'</span><span class="pill">'+esc(p.p)+'</span>'+(p.hero?'<span class="pill hero">Hero piece</span>':'')+'</div>'+
+      '<p class="hook">'+esc(p.h)+'</p>'+
+      '<dl class="row"><dt>On screen</dt><dd>'+esc(p.s)+'</dd><dt>Call to action</dt><dd>'+esc(p.c)+'</dd></dl>'+
+      (p.n?'<div class="needs"><b>Needed from you:</b> '+esc(p.n)+'</div>':'')+
+      decideBlock("posts",i,cur)+
+      '<div class="note"><textarea data-kind="posts" data-i="'+i+'" placeholder="Note (optional — tell us what to change)">'+esc(cur.note||"")+'</textarea></div>'+
+      '<div class="by" id="by-'+id+'">'+byLine(id)+'</div>'+
+    '</article>';
+  });
+  document.getElementById("posts").innerHTML=html;
+}
+
+function renderStories(){
+  document.getElementById("stories").innerHTML=STORIES.map((s,i)=>{
+    const cur=state.stories[i]||{}, id=idFor("stories",i);
+    return '<article class="card'+(cur.status?" s-"+cur.status:"")+'" id="card-'+id+'"><div class="story"><div class="date">'+esc(s[0])+'</div><div><div class="what">'+esc(s[1])+'</div><div class="st">Sticker: '+esc(s[2])+'</div></div></div>'+
+      decideBlock("stories",i,cur)+
+      '<div class="note"><textarea data-kind="stories" data-i="'+i+'" placeholder="Note (optional)">'+esc(cur.note||"")+'</textarea></div>'+
+      '<div class="by" id="by-'+id+'">'+byLine(id)+'</div></article>';
+  }).join("");
+}
+
+function renderQuestions(){
+  document.getElementById("questions").innerHTML=QUESTIONS.map((q,i)=>{
+    const id=idFor("answers",i);
+    return '<div class="q"><p>'+(i+1)+'. '+esc(q[0])+'</p><small>'+esc(q[1])+' · '+esc(q[2])+'</small><textarea data-kind="answers" data-i="'+i+'" placeholder="Your answer">'+esc(state.answers[i]||"")+'</textarea><div class="by" id="by-'+id+'">'+byLine(id)+'</div></div>';
+  }).join("");
+}
+
+function counts(){
+  const c={approved:0,changes:0,rejected:0,none:0};
+  POSTS.forEach((_,i)=>{ const s=(state.posts[i]||{}).status; c[s||"none"]++; });
+  return c;
+}
+
+function progress(){
+  const total=POSTS.length+STORIES.length;
+  const done=POSTS.filter((_,i)=>(state.posts[i]||{}).status).length+STORIES.filter((_,i)=>(state.stories[i]||{}).status).length;
+  document.getElementById("progText").textContent=done+" of "+total+" reviewed";
+  document.getElementById("progFill").style.width=(total?done/total*100:0)+"%";
+  const c=counts();
+  let latest="";
+  Object.values(server).forEach(s=>{ if(s&&s.at&&String(s.at)>latest) latest=String(s.at); });
+  document.getElementById("liveCounts").innerHTML=
+    '<span class="lc ok">'+c.approved+' approved</span><span class="lc warn">'+c.changes+' need changes</span><span class="lc no">'+c.rejected+' rejected</span><span class="lc">'+c.none+' waiting</span>';
+  document.getElementById("liveWhen").textContent = !CONFIG.api ? "Saving in this browser only." : latest ? "Last saved change: "+latest+" IST" : "No responses saved yet.";
+}
+
+function setSaving(t){ document.getElementById("saveState").textContent=t; }
+
+function updateCard(kind,i){
+  const id=idFor(kind,i), card=document.getElementById("card-"+id);
+  if(card&&(kind==="posts"||kind==="stories")){
+    const cur=state[kind][i]||{};
+    card.className="card"+(cur.status?" s-"+cur.status:"");
+    card.querySelectorAll(".decide button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===cur.status)));
+    const t=card.querySelector("textarea"); if(t&&document.activeElement!==t) t.value=cur.note||"";
+  }
+  if(kind==="answers"){ const t=document.querySelector('textarea[data-kind="answers"][data-i="'+i+'"]'); if(t&&document.activeElement!==t) t.value=state.answers[i]||""; }
+  const by=document.getElementById("by-"+id); if(by) by.innerHTML=byLine(id);
+}
+
+function queue(kind,i){
+  const id=idFor(kind,i); let status="",note="";
+  if(kind==="answers"){ note=state.answers[i]||""; status=note.trim()?"Answered":""; }
+  else if(kind==="general"){ note=state.general||""; }
+  else { const c=state[kind][i]||{}; status=c.status?DONE[c.status]:""; note=c.note||""; }
+  pending[id]=Object.assign({id:id,status:status,note:note},meta(kind,i));
+  clearTimeout(flushTimer); flushTimer=setTimeout(()=>flush(),900);
+  setSaving(CONFIG.api?"Saving…":"Saved in this browser");
+}
+
+async function flush(extra){
+  const items=Object.values(pending);
+  if(!CONFIG.api){ setSaving("Saved in this browser only"); return false; }
+  if(!state.name.trim()){ setSaving("Add your name at the top to save"); showMsg("err","Please add your name at the top so we can save your choices."); return false; }
+  if(!items.length && !extra) return true;
+  Object.keys(pending).forEach(k=>delete pending[k]);
+  try{
+    await fetch(CONFIG.api,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify(Object.assign({reviewer:state.name.trim(),items:items},extra||{}))});
+    setSaving("All changes saved");
+    setTimeout(pull,1500);
+    return true;
+  }catch(e){
+    items.forEach(it=>{ if(!pending[it.id]) pending[it.id]=it; });
+    setSaving("Couldn't save. Check your connection; we'll retry.");
+    clearTimeout(flushTimer); flushTimer=setTimeout(()=>flush(),8000);
+    return false;
+  }
+}
+
+async function pull(){
+  if(!CONFIG.api) return;
+  try{
+    const r=await fetch(CONFIG.api+(CONFIG.api.includes("?")?"&":"?")+"t="+Date.now());
+    const j=await r.json(); if(!j||!j.ok) return;
+    server=j.items||{};
+    ["posts","stories"].forEach(kind=>{
+      (kind==="posts"?POSTS:STORIES).forEach((_,i)=>{
+        const id=idFor(kind,i), s=server[id]; if(!s||pending[id]) return;
+        const cur=state[kind][i]||{}; cur.status=REV[s.status]||"";
+        const t=document.querySelector('textarea[data-kind="'+kind+'"][data-i="'+i+'"]');
+        if(!(t&&document.activeElement===t)) cur.note=s.note||"";
+        state[kind][i]=cur; updateCard(kind,i);
+      });
+    });
+    QUESTIONS.forEach((_,i)=>{
+      const id=idFor("answers",i), s=server[id]; if(!s||pending[id]) return;
+      const t=document.querySelector('textarea[data-kind="answers"][data-i="'+i+'"]');
+      if(!(t&&document.activeElement===t)) state.answers[i]=s.note||"";
+      updateCard("answers",i);
+    });
+    if(server.general&&!pending.general&&document.activeElement!==document.getElementById("general")){ state.general=server.general.note||""; document.getElementById("general").value=state.general; }
+    save(); progress();
+  }catch(e){}
+}
+
+function showMsg(kind,html){ const m=document.getElementById("msg"); m.className="msg show "+kind; m.innerHTML=html; }
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".decide button"); if(!b) return;
+  const kind=b.dataset.kind,i=b.dataset.i,v=b.dataset.v;
+  const cur=state[kind][i]||{};
+  cur.status = cur.status===v ? "" : v;
+  state[kind][i]=cur; save(); updateCard(kind,i); progress(); queue(kind,i);
+  if(cur.status==="changes"||cur.status==="rejected"){ const t=b.closest(".card").querySelector("textarea"); if(t&&!t.value) t.focus(); }
+});
+
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.id==="rname"){ state.name=t.value; save(); if(t.value.trim()&&Object.keys(pending).length){ clearTimeout(flushTimer); flushTimer=setTimeout(()=>flush(),1200);} return; }
+  if(t.id==="remail"){ state.email=t.value; save(); return; }
+  if(t.id==="general"){ state.general=t.value; save(); queue("general",0); return; }
+  const kind=t.dataset.kind,i=t.dataset.i; if(!kind) return;
+  if(kind==="answers"){ state.answers[i]=t.value; }
+  else { const cur=state[kind][i]||{}; cur.note=t.value; state[kind][i]=cur; }
+  save(); queue(kind,i);
+});
+
+document.getElementById("approveRest").addEventListener("click",()=>{
+  ["posts","stories"].forEach(kind=>{
+    (kind==="posts"?POSTS:STORIES).forEach((_,i)=>{ const cur=state[kind][i]||{}; if(!cur.status){ cur.status="approved"; state[kind][i]=cur; updateCard(kind,i); queue(kind,i);} });
+  });
+  save(); progress();
+});
+
+document.getElementById("send").addEventListener("click",async()=>{
+  if(document.getElementById("honey").value) return;
+  if(!state.name.trim()){ showMsg("err","Please add your name at the top first."); document.getElementById("rname").focus(); return; }
+  if(!CONFIG.api){ showMsg("err","Saving isn't switched on for this page yet. Your choices are kept in this browser; please tell the Miravo team you're done."); return; }
+  const btn=document.getElementById("send"); btn.disabled=true; btn.textContent="Sending…";
+  clearTimeout(flushTimer);
+  const ok=await flush({notify:true,counts:counts()});
+  btn.disabled=false; btn.textContent="I'm done — notify Miravo";
+  if(ok) showMsg("ok","Thank you, "+esc(state.name.trim())+". Everything is saved and the Miravo team has been told. You can come back and change anything; changes save automatically.");
+  else showMsg("err","We couldn't reach the server just now. Your choices are saved in this browser; please try again in a minute.");
+});
+
+load();
+document.getElementById("rname").value=state.name||"";
+document.getElementById("remail").value=state.email||"";
+document.getElementById("general").value=state.general||"";
+renderPosts(); renderStories(); renderQuestions(); progress();
+setSaving(CONFIG.api?"Changes save automatically":"Saving in this browser only");
+pull();
+setInterval(()=>{ if(document.visibilityState==="visible") pull(); },30000);
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") pull(); });
+</script>
+</body>
+</html>
